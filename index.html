@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khakhu Webtech Studio | Custom Websites by Todani Khakhu</title>
-  <link rel="icon" type="image/png" href="https://i.postimg.cc/mgNHPKLV/KHAKHU-Webtech-Studio-Logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
       --bg: #050505;
@@ -220,16 +220,7 @@
 
     .hero { position: relative; z-index: 3; max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 5rem; width: 100%; }
     .hero-box { max-width: 650px; }
-    .pill {
-      display: inline-block; font-family: monospace; font-size: 0.8rem; color: var(--secondary);
-      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35);
-      padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 1.1rem;
-    }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1.1rem; }
-    .grad {
-      background: linear-gradient(135deg, #ffffff, var(--accent), var(--secondary));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .hero h1 { color: #ffffff; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1.1rem; }
     .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.5rem; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.2rem; }
@@ -247,7 +238,7 @@
     .icon { font-size: 1.6rem; margin-bottom: 0.9rem; }
     .card h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
     .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem; }
-    .card a { color: var(--secondary); text-decoration: none; font-weight: 600; }
+    .card a { color: var(--secondary); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
     .price { font-family: monospace; color: var(--secondary); font-weight: 700; font-size: 0.9rem; }
     .meta-list { list-style: none; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.9rem; }
     .meta-list li { padding: 0.2rem 0; }
@@ -461,7 +452,7 @@
     <div class="nav-wrap">
       <div class="logo" onclick="go('home')">
         <img
-          src="https://i.postimg.cc/mgNHPKLV/KHAKHU-Webtech-Studio-Logo.png"
+          src="logo.png"
           alt="Khakhu Webtech Studio Logo"
           class="logo-img"
           onerror="this.style.display='none';"
@@ -505,8 +496,7 @@
 
       <div class="hero">
         <div class="hero-box">
-          <div class="pill">● Todani Khakhu • Accepting New Projects</div>
-          <h1>We Build <span class="grad">Modern Websites</span> That Grow Your Business</h1>
+          <h1>We Build Modern Websites That Grow Your Business</h1>
           <p>Welcome to <strong>Khakhu Webtech Studio</strong>. We design and code fast, mobile-friendly, 3D-inspired business websites, online stores, and custom web pages from scratch.</p>
           <div class="hero-btns">
             <button class="btn btn-primary" onclick="go('quotation')">Request Quotation →</button>
@@ -788,7 +778,7 @@
               </div>
             </div>
             <div class="brand-showcase">
-              <img src="https://i.postimg.cc/mgNHPKLV/KHAKHU-Webtech-Studio-Logo.png" alt="Khakhu Webtech Studio Official Logo" />
+              <img src="logo.png" alt="Khakhu Webtech Studio Official Logo" />
               <div>
                 <h4 style="font-size:0.98rem;">Official Studio Identity</h4>
                 <p style="color:var(--muted); font-size:0.84rem;">Khakhu Webtech Studio • Custom Web Engineering</p>
@@ -1113,6 +1103,12 @@ console.log(createWebsite("Your Brand"));`;
       return total;
     }
 
+    function escapeHtml(value) {
+      const el = document.createElement('div');
+      el.textContent = value;
+      return el.innerHTML;
+    }
+
     async function submitQuote(e) {
       e.preventDefault();
       const form = e.target;
@@ -1141,7 +1137,7 @@ console.log(createWebsite("Your Brand"));`;
         }
 
         okBox.style.display = 'block';
-        okBox.innerHTML = `<strong>Thank you, ${name}!</strong> Your quotation request (estimated <strong>R${total.toLocaleString()}</strong>) has been sent to <strong>khakhuwebtechstudio@gmail.com</strong> via Formspree.`;
+        okBox.innerHTML = `<strong>Thank you, ${escapeHtml(name)}!</strong> Your quotation request (estimated <strong>R${total.toLocaleString()}</strong>) has been sent to <strong>khakhuwebtechstudio@gmail.com</strong> via Formspree.`;
         form.reset();
         calc();
       } catch (err) {
@@ -1160,7 +1156,7 @@ console.log(createWebsite("Your Brand"));`;
       const text = encodeURIComponent(document.getElementById('cText').value.trim());
       const box = document.getElementById('cMsg');
       box.style.display = 'block';
-      box.innerHTML = `<strong>Thanks, ${name}!</strong> Your message is ready—<a href="mailto:khakhuwebtechstudio@gmail.com?subject=Inquiry%20from%20${encodeURIComponent(name)}%20(${encodeURIComponent(email)})&body=${text}" style="color:#ffffff;text-decoration:underline;">open in your email app</a> or WhatsApp <strong>0604498874</strong>.`;
+      box.innerHTML = `<strong>Thanks, ${escapeHtml(name)}!</strong> Your message is ready—<a href="mailto:khakhuwebtechstudio@gmail.com?subject=Inquiry%20from%20${encodeURIComponent(name)}%20(${encodeURIComponent(email)})&body=${text}" style="color:#ffffff;text-decoration:underline;">open in your email app</a> or WhatsApp <strong>0604498874</strong>.`;
       e.target.reset();
     }
     calc();
