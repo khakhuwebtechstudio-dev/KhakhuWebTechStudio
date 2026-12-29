@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khakhu Webtech Studio | Custom Websites by Todani Khakhu</title>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/mgNHPKLV/KHAKHU-Webtech-Studio-Logo.png" />
+  <style>
+    :root {
+      --bg: #050505;
+      --card: rgba(18, 18, 18, 0.88);
+      --border: rgba(255, 255, 255, 0.16);
+      --primary: #ffffff;
+      --secondary: #10b981;
+      --accent: #eab308;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Header & Nav */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      background: #0a0a0a;
+      display: block;
+    }
+    .logo span { color: var(--accent); }
+
+    nav ul { list-style: none; display: flex; gap: 0.4rem; align-items: center; }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    nav button:hover, nav button.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border);
+    }
+    nav button.cta {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #050505;
+      font-weight: 700;
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Pages - Always scrollable */
+    main {
+      padding-top: 70px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .page {
+      display: none;
+      min-height: calc(100vh - 70px);
+      overflow-y: auto;
+      animation: fadeUp 0.4s ease;
+    }
+    .page.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+    .sec-head { text-align: center; margin-bottom: 3rem; }
+    .tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+    .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 0.5rem; }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #050505;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(234, 179, 8, 0.32); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: rgba(24, 24, 27, 0.8);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--secondary); color: var(--secondary); transform: translateY(-2px); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+
+    /* HOME */
+    #home.active { display: flex; align-items: center; position: relative; overflow-x: hidden; overflow-y: auto; }
+    .coding-bg {
+      position: absolute; inset: 0; overflow: hidden; z-index: 0;
+      perspective: 1000px; pointer-events: none;
+    }
+    .coding-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: radial-gradient(circle at center, rgba(5,5,5,0.45) 0%, rgba(5,5,5,0.95) 80%);
+    }
+    .editor-3d {
+      position: absolute; top: 50%; right: 2%; width: min(600px, 85vw);
+      transform: translateY(-50%) rotateY(-16deg) rotateX(8deg);
+      background: rgba(14, 14, 14, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+      overflow: hidden;
+      z-index: 1;
+      animation: floatEd 7s ease-in-out infinite;
+    }
+    @keyframes floatEd {
+      0%, 100% { transform: translateY(-50%) rotateY(-16deg) rotateX(8deg); }
+      50% { transform: translateY(-54%) rotateY(-10deg) rotateX(5deg); }
+    }
+    .editor-top {
+      padding: 0.6rem 1rem; background: #18181b; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px; font-family: monospace; font-size: 0.75rem; color: var(--muted);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .r { background: #ef4444; } .y { background: #eab308; } .g { background: #10b981; }
+    .editor-body {
+      padding: 1.25rem; font-family: monospace; font-size: 0.85rem;
+      color: var(--secondary); min-height: 300px; white-space: pre-wrap; line-height: 1.65;
+    }
+    .cursor {
+      display: inline-block; width: 8px; height: 15px; background: var(--accent);
+      vertical-align: middle; animation: blink 0.85s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .cube-wrap {
+      position: absolute; left: 5%; bottom: 12%; width: 80px; height: 80px;
+      perspective: 500px; z-index: 1; opacity: 0.45;
+    }
+    .cube {
+      width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+      animation: spin 16s linear infinite;
+    }
+    @keyframes spin { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(360deg); } }
+    .face {
+      position: absolute; width: 80px; height: 80px; border: 1.5px solid var(--accent);
+      background: rgba(255,255,255,0.06); display: grid; place-items: center;
+      font-family: monospace; font-size: 0.7rem; color: var(--primary);
+    }
+    .f1 { transform: translateZ(40px); }
+    .f2 { transform: rotateY(180deg) translateZ(40px); }
+    .f3 { transform: rotateY(90deg) translateZ(40px); }
+    .f4 { transform: rotateY(-90deg) translateZ(40px); }
+    .f5 { transform: rotateX(90deg) translateZ(40px); }
+    .f6 { transform: rotateX(-90deg) translateZ(40px); }
+
+    .hero { position: relative; z-index: 3; max-width: 1180px; margin: 0 auto; padding: 4rem 1.5rem 5rem; width: 100%; }
+    .hero-box { max-width: 650px; }
+    .pill {
+      display: inline-block; font-family: monospace; font-size: 0.8rem; color: var(--secondary);
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35);
+      padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 1.1rem;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1.1rem; }
+    .grad {
+      background: linear-gradient(135deg, #ffffff, var(--accent), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.5rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.2rem; }
+    .stats h3 { color: var(--accent); font-size: 1.5rem; }
+    .stats span { color: var(--muted); font-size: 0.82rem; }
+
+    /* Cards & 3D Tilt */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; perspective: 1000px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.8rem; transition: transform 0.15s ease-out, border-color 0.25s;
+      transform-style: preserve-3d;
+    }
+    .card:hover { border-color: var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
+    .icon { font-size: 1.6rem; margin-bottom: 0.9rem; }
+    .card h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem; }
+    .card a { color: var(--secondary); text-decoration: none; font-weight: 600; }
+    .price { font-family: monospace; color: var(--secondary); font-weight: 700; font-size: 0.9rem; }
+    .meta-list { list-style: none; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.9rem; }
+    .meta-list li { padding: 0.2rem 0; }
+    .meta-list strong { color: var(--text); }
+
+    /* Portfolio Company Logo Banners */
+    .proj-logo-banner {
+      height: 120px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .proj-logo-vmk {
+      background: linear-gradient(135deg, #18181b, #eab308);
+      color: #ffffff;
+    }
+    .proj-logo-mmema {
+      background: linear-gradient(135deg, #064e3b, #10b981);
+      color: #ffffff;
+    }
+    .proj-logo-glow {
+      background: linear-gradient(135deg, #050505, #ffffff);
+      color: #050505;
+    }
+    .proj-logo-mark {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .proj-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+    .proj-logo-text strong {
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+    }
+    .proj-logo-text span {
+      font-family: monospace;
+      font-size: 0.72rem;
+      opacity: 0.88;
+    }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; align-items: center; }
+    .photo-card {
+      position: relative; border-radius: 18px; overflow: hidden; border: 2px solid var(--accent);
+      background: #111111; box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+    }
+    .photo-card img { width: 100%; height: 430px; object-fit: cover; object-position: center top; display: block; }
+    .photo-badge {
+      position: absolute; bottom: 0.9rem; left: 0.9rem; right: 0.9rem;
+      background: rgba(5,5,5,0.9); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem;
+    }
+    .photo-badge span { font-family: monospace; font-size: 0.8rem; color: var(--accent); }
+    .brand-showcase {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .brand-showcase img {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--accent);
+      background: #0a0a0a;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0; }
+    .chip {
+      font-family: monospace; font-size: 0.78rem; padding: 0.35rem 0.75rem;
+      border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    }
+
+    /* QUOTATION & FORMS */
+    .quote-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: start; }
+    .form-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .f-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input, select, textarea {
+      width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px;
+      background: #0a0a0a; border: 1px solid rgba(255,255,255,0.22); color: var(--text);
+      font-family: inherit; font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.5rem; }
+    .chk {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.83rem;
+      background: #0a0a0a; border: 1px solid rgba(255,255,255,0.16); padding: 0.55rem 0.7rem; border-radius: 8px; cursor: pointer;
+    }
+    .chk input { width: auto; accent-color: var(--secondary); }
+    .summary {
+      background: linear-gradient(160deg, #18181b, #050505); border: 1px solid var(--accent);
+      border-radius: 16px; padding: 1.8rem; position: sticky; top: 90px;
+    }
+    .total { font-size: 2.3rem; font-weight: 800; color: var(--secondary); font-family: monospace; margin: 0.4rem 0 1rem; }
+    .sum-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 0.8rem; margin-bottom: 1rem; }
+    .sum-list li { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); padding: 0.35rem 0; }
+    .sum-list strong { color: var(--text); }
+    .msg-ok {
+      display: none; margin-top: 1rem; padding: 1rem; border-radius: 10px;
+      background: rgba(16,185,129,0.14); border: 1px solid var(--secondary); color: #6ee7b7; font-size: 0.9rem;
+    }
+    .msg-err {
+      display: none; margin-top: 1rem; padding: 1rem; border-radius: 10px;
+      background: rgba(239,68,68,0.14); border: 1px solid #ef4444; color: #fca5a5; font-size: 0.9rem;
+    }
+
+    /* Details Modal / Portal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #0d0d0d;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-close {
+      background: #18181b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .modal-list {
+      margin: 1rem 0 1.4rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .modal-list li { margin-bottom: 0.45rem; }
+    .portal-section {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .portal-section h4 { color: var(--accent); font-size: 0.98rem; margin-bottom: 0.45rem; }
+    .portal-section p { color: var(--muted); font-size: 0.9rem; }
+    .portal-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+    .portal-kpi {
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+    }
+    .portal-kpi strong { display: block; color: var(--secondary); font-family: monospace; font-size: 0.95rem; }
+    .portal-kpi span { color: var(--muted); font-size: 0.78rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 1.6rem; text-align: center;
+      color: var(--muted); font-size: 0.85rem; background: #050505;
+    }
+
+    @media (max-width: 850px) {
+      .about-grid, .quote-grid, .f-row, .portal-kpis { grid-template-columns: 1fr; }
+      .editor-3d { opacity: 0.35; right: -10%; }
+      .menu-btn { display: block; }
+      nav ul {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: #050505; flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border);
+      }
+      nav ul.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="logo" onclick="go('home')">
+        <img
+          src="https://i.postimg.cc/mgNHPKLV/KHAKHU-Webtech-Studio-Logo.png"
+          alt="Khakhu Webtech Studio Logo"
+          class="logo-img"
+          onerror="this.style.display='none';"
+        />
+        <div>Khakhu <span>Webtech</span> Studio</div>
+      </div>
+      <button class="menu-btn" onclick="document.getElementById('navList').classList.toggle('open')">☰</button>
+      <nav>
+        <ul id="navList">
+          <li><button data-p="home" class="active" onclick="go('home')">Home</button></li>
+          <li><button data-p="services" onclick="go('services')">Services</button></li>
+          <li><button data-p="portfolio" onclick="go('portfolio')">Portfolio</button></li>
+          <li><button data-p="contact" onclick="go('contact')">Contact</button></li>
+          <li><button data-p="about" onclick="go('about')">About</button></li>
+          <li><button data-p="quotation" class="cta" onclick="go('quotation')">Get Quotation</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+      <div class="coding-bg">
+        <div class="editor-3d">
+          <div class="editor-top">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span style="margin-left:8px;">khakhu-webtech / build.js</span>
+          </div>
+          <div class="editor-body" id="codeOut"></div>
+        </div>
+        <div class="cube-wrap">
+          <div class="cube">
+            <div class="face f1">HTML5</div><div class="face f2">CSS3</div>
+            <div class="face f3">JS</div><div class="face f4">3D UI</div>
+            <div class="face f5">SEO</div><div class="face f6">WEB</div>
+          </div>
+        </div>
+        <div class="coding-overlay"></div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-box">
+          <div class="pill">● Todani Khakhu • Accepting New Projects</div>
+          <h1>We Build <span class="grad">Modern Websites</span> That Grow Your Business</h1>
+          <p>Welcome to <strong>Khakhu Webtech Studio</strong>. We design and code fast, mobile-friendly, 3D-inspired business websites, online stores, and custom web pages from scratch.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="go('quotation')">Request Quotation →</button>
+            <button class="btn btn-outline" onclick="go('portfolio')">View Our Work</button>
+          </div>
+          <div class="stats">
+            <div><h3>100%</h3><span>Mobile Responsive</span></div>
+            <div><h3>Fast</h3><span>Delivery &amp; Speed</span></div>
+            <div><h3>24/7</h3><span>Client Support</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PAGE -->
+    <section id="services" class="page">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">Services</span>
+          <h2>What We Build</h2>
+          <p>Website packages tailored to your business goals and budget. Open any portal for full deliverables and details.</p>
+        </div>
+        <div class="grid">
+          <div class="card tilt">
+            <div class="icon">🚀</div>
+            <h3>Business Websites</h3>
+            <p>Multi-page company websites built to earn trust and generate leads.</p>
+            <div class="price">From R2,500</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('service', 'business')">Open Portal</button>
+              <button class="btn btn-outline" onclick="requestSimilar('2500', 'Business Website — multi-page company website built to earn trust and generate leads.')">Request Quote</button>
+            </div>
+          </div>
+          <div class="card tilt">
+            <div class="icon">🛒</div>
+            <h3>E-Commerce Stores</h3>
+            <p>Online shops with product catalogs, carts, and mobile checkout.</p>
+            <div class="price">From R5,500</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('service', 'ecommerce')">Open Portal</button>
+              <button class="btn btn-outline" onclick="requestSimilar('5500', 'E-Commerce Store — online shop with product catalogs, carts, and mobile checkout.')">Request Quote</button>
+            </div>
+          </div>
+          <div class="card tilt">
+            <div class="icon">🎨</div>
+            <h3>Landing Pages</h3>
+            <p>High-converting single pages for promotions, events, and launches.</p>
+            <div class="price">From R1,500</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('service', 'landing')">Open Portal</button>
+              <button class="btn btn-outline" onclick="requestSimilar('1500', 'Landing Page — high-converting single page for promotions, events, and launches.')">Request Quote</button>
+            </div>
+          </div>
+          <div class="card tilt">
+            <div class="icon">⚙️</div>
+            <h3>Website Redesign</h3>
+            <p>Upgrade old websites with modern layouts, speed, and bug fixes.</p>
+            <div class="price">From R1,200</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('service', 'redesign')">Open Portal</button>
+              <button class="btn btn-outline" onclick="requestSimilar('1200', 'Website Redesign — upgrade old websites with modern layouts, speed, and bug fixes.')">Request Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO PAGE -->
+    <section id="portfolio" class="page">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">Portfolio</span>
+          <h2>Featured Projects</h2>
+          <p>Inspect real client builds, open full details, or request a similar website tailored to your industry.</p>
+        </div>
+        <div class="grid">
+          <div class="card tilt">
+            <div class="proj-logo-banner proj-logo-vmk" aria-label="VMK Group Logo">
+              <svg class="proj-logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="56" height="56" rx="12" fill="#09090b" stroke="#eab308" stroke-width="2.5"/>
+                <path d="M13 20L22 44L31 20" stroke="#eab308" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M36 44V20L45 33L54 20V44" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="proj-logo-text">
+                <strong>VMK GROUP</strong>
+                <span>LOGISTICS &amp; FREIGHT</span>
+              </div>
+            </div>
+            <h3>VMK Group (vmktrans.com)</h3>
+            <p>Freight, cross-border transport, warehousing, and shipment tracking platform serving South Africa and BLNS countries.</p>
+            <ul class="meta-list">
+              <li><strong>Sector:</strong> Logistics &amp; Freight</li>
+              <li><strong>Key Features:</strong> Shipment tracking, fleet showcase, quote portal</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('project', 'vmk')">View More Details</button>
+              <button class="btn btn-outline" onclick="requestSimilar('4000', 'Similar to VMK Group (https://vmktrans.com/) — logistics services, fleet pages, tracking section, and quote workflow.')">Request Similar</button>
+            </div>
+          </div>
+
+          <div class="card tilt">
+            <div class="proj-logo-banner proj-logo-mmema" aria-label="Mmema Chicken Farm Logo">
+              <svg class="proj-logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="27" fill="#022c22" stroke="#a7f3d0" stroke-width="2.5"/>
+                <path d="M20 39C20 26 28 19 37 21C41 22 44 25 45 29L51 31L45 35C44 42 38 46 30 46C24 46 20 43 20 39Z" fill="#10b981" stroke="#ecfdf5" stroke-width="2"/>
+                <circle cx="39" cy="28" r="2" fill="#022c22"/>
+              </svg>
+              <div class="proj-logo-text">
+                <strong>MMEMA FARM</strong>
+                <span>POULTRY &amp; EGGS</span>
+              </div>
+            </div>
+            <h3>Mmema Chicken Farm (mmemachickenfarm.com)</h3>
+            <p>KwaZulu-Natal poultry farm website highlighting chickens, fresh farm eggs, bulk enquiries, and direct WhatsApp ordering.</p>
+            <ul class="meta-list">
+              <li><strong>Sector:</strong> Agriculture &amp; Poultry</li>
+              <li><strong>Key Features:</strong> Product cards, pre-written WhatsApp enquiries, farm story</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('project', 'mmema')">View More Details</button>
+              <button class="btn btn-outline" onclick="requestSimilar('2500', 'Similar to Mmema Chicken Farm (https://www.mmemachickenfarm.com/) — product showcase, bulk enquiry sections, and direct WhatsApp order flow.')">Request Similar</button>
+            </div>
+          </div>
+
+          <div class="card tilt">
+            <div class="proj-logo-banner proj-logo-glow" aria-label="Glow & Trim Studio Logo">
+              <svg class="proj-logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="56" height="56" rx="14" fill="#050505" stroke="#eab308" stroke-width="2.5"/>
+                <path d="M32 15L36.2 27.8L49 32L36.2 36.2L32 49L27.8 36.2L15 32L27.8 27.8L32 15Z" fill="#eab308"/>
+              </svg>
+              <div class="proj-logo-text">
+                <strong>GLOW &amp; TRIM</strong>
+                <span>STUDIO &amp; BOOKING</span>
+              </div>
+            </div>
+            <h3>Glow &amp; Trim Studio</h3>
+            <p>Service menu, pricing, and instant booking link for local clients.</p>
+            <ul class="meta-list">
+              <li><strong>Sector:</strong> Lifestyle &amp; Appointments</li>
+              <li><strong>Key Features:</strong> Service cards, mobile booking CTA</li>
+            </ul>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openPortal('project', 'glow')">View More Details</button>
+              <button class="btn btn-outline" onclick="requestSimilar('1500', 'Similar to Glow & Trim Studio — service menu, pricing breakdown, and instant booking link.')">Request Similar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTATION PAGE -->
+    <section id="quotation" class="page">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">Quotation</span>
+          <h2>Request a Website Quote</h2>
+          <p>Fill in your details below to see an instant estimate and send it straight to our email.</p>
+        </div>
+        <div class="quote-grid">
+          <div class="form-box">
+            <form id="quoteForm" action="https://formspree.io/f/xgayevye" method="POST" onsubmit="submitQuote(event)">
+              <input type="hidden" name="_subject" value="New Quotation Request - Khakhu Webtech Studio" />
+              <input type="hidden" name="Estimated_Quote" id="fTotal" value="R2,500" />
+              <input type="hidden" name="Base_Package_Price" id="fBase" value="R2,500" />
+              <input type="hidden" name="Addons_Price" id="fAdd" value="R0" />
+              <input type="hidden" name="Timeline_Fee" id="fTime" value="R0" />
+              <input type="hidden" name="Selected_Addons" id="fAddonNames" value="None" />
+
+              <div class="f-row">
+                <div class="f-group"><label>Full Name *</label><input type="text" name="Full_Name" id="qName" required placeholder="Your name" /></div>
+                <div class="f-group"><label>Email *</label><input type="email" name="email" id="qEmail" required placeholder="you@email.com" /></div>
+              </div>
+              <div class="f-row">
+                <div class="f-group"><label>Phone / WhatsApp *</label><input type="tel" name="Phone_WhatsApp" id="qPhone" required placeholder="0604498874" /></div>
+                <div class="f-group"><label>Business Name</label><input type="text" name="Business_Name" id="qBusiness" placeholder="Optional" /></div>
+              </div>
+              <div class="f-row">
+                <div class="f-group">
+                  <label>Website Type *</label>
+                  <select name="Website_Type" id="qType" onchange="calc()">
+                    <option value="1500" data-label="Landing Page">Landing Page (R1,500)</option>
+                    <option value="2500" data-label="Business Website" selected>Business Website (R2,500)</option>
+                    <option value="4000" data-label="Corporate Website">Corporate Website (R4,000)</option>
+                    <option value="5500" data-label="E-Commerce Store">E-Commerce Store (R5,500)</option>
+                    <option value="1200" data-label="Redesign / Upgrade">Redesign / Upgrade (R1,200)</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label>Timeline *</label>
+                  <select name="Timeline" id="qTime" onchange="calc()">
+                    <option value="0" data-label="Standard: 2-3 Weeks" selected>Standard: 2–3 Weeks</option>
+                    <option value="800" data-label="Fast: 7-10 Days (+R800)">Fast: 7–10 Days (+R800)</option>
+                    <option value="1500" data-label="Express: Under 5 Days (+R1,500)">Express: Under 5 Days (+R1,500)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="f-group">
+                <label>Extra Features</label>
+                <div class="checks">
+                  <label class="chk"><input type="checkbox" class="addon" value="600" data-label="Booking Form" onchange="calc()" /> Booking Form (+R600)</label>
+                  <label class="chk"><input type="checkbox" class="addon" value="800" data-label="Basic SEO" onchange="calc()" /> Basic SEO (+R800)</label>
+                  <label class="chk"><input type="checkbox" class="addon" value="700" data-label="Logo Design" onchange="calc()" /> Logo Design (+R700)</label>
+                  <label class="chk"><input type="checkbox" class="addon" value="500" data-label="WhatsApp Chat" onchange="calc()" /> WhatsApp Chat (+R500)</label>
+                </div>
+              </div>
+              <div class="f-group"><label>Project Details *</label><textarea name="Project_Details" id="qDetails" rows="3" required placeholder="Describe what you need..."></textarea></div>
+              <button type="submit" id="qSubmitBtn" class="btn btn-primary" style="width:100%;">Submit Quotation Request</button>
+            </form>
+            <div class="msg-ok" id="qMsg"></div>
+            <div class="msg-err" id="qErr"></div>
+          </div>
+
+          <div class="summary">
+            <span class="tag">Live Estimate</span>
+            <p style="color:var(--muted); font-size:0.88rem;">Estimated Cost</p>
+            <div class="total" id="qTotal">R2,500</div>
+            <ul class="sum-list">
+              <li><span>Base Package:</span><strong id="sBase">R2,500</strong></li>
+              <li><span>Add-ons:</span><strong id="sAdd">R0</strong></li>
+              <li><span>Timeline Fee:</span><strong id="sTime">R0</strong></li>
+            </ul>
+            <p style="font-size:0.8rem; color:var(--muted);">* Final quote confirmed by <strong>Todani Khakhu</strong> after reviewing your request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">Contact</span>
+          <h2>Get In Touch</h2>
+          <p>Reach out to Khakhu Webtech Studio anytime.</p>
+        </div>
+        <div class="grid" style="margin-bottom:2rem;">
+          <div class="card tilt"><div class="icon">👤</div><h3>CEO &amp; Managing Director</h3><p>Todani Khakhu</p></div>
+          <div class="card tilt">
+            <div class="icon">📧</div>
+            <h3>Email</h3>
+            <p><a href="mailto:khakhuwebtechstudio@gmail.com">khakhuwebtechstudio@gmail.com</a></p>
+          </div>
+          <div class="card tilt">
+            <div class="icon">📞</div>
+            <h3>Phone / WhatsApp</h3>
+            <p><a href="tel:0604498874">0604498874</a><br /><a href="https://wa.me/27604498874" target="_blank" rel="noopener noreferrer">Chat on WhatsApp →</a></p>
+          </div>
+        </div>
+        <div class="form-box" style="max-width:650px; margin:0 auto;">
+          <h3 style="margin-bottom:1rem;">Send a Message</h3>
+          <form onsubmit="submitContact(event)">
+            <div class="f-row">
+              <div class="f-group"><label>Name</label><input type="text" id="cName" required placeholder="Your name" /></div>
+              <div class="f-group"><label>Email</label><input type="email" id="cEmail" required placeholder="you@email.com" /></div>
+            </div>
+            <div class="f-group"><label>Message</label><textarea id="cText" rows="3" required placeholder="How can we help?"></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+          <div class="msg-ok" id="cMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE (LAST) -->
+    <section id="about" class="page">
+      <div class="container">
+        <div class="sec-head">
+          <span class="tag">Founder</span>
+          <h2>About Khakhu Webtech Studio</h2>
+          <p>Clean code, sharp design, and real results for your brand.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <div class="photo-card tilt">
+              <img src="https://i.postimg.cc/gkyJsRfC/Smiling-Mirror-Selfie-in-Black-T-Shirt.png" alt="Todani Khakhu" onerror="this.src='https://via.placeholder.com/500x600/111111/eab308?text=Todani+Khakhu+%7C+CEO';" />
+              <div class="photo-badge">
+                <h4>Todani Khakhu</h4>
+                <span>CEO &amp; Managing Director</span>
+              </div>
+            </div>
+            <div class="brand-showcase">
+              <img src="https://i.postimg.cc/mgNHPKLV/KHAKHU-Webtech-Studio-Logo.png" alt="Khakhu Webtech Studio Official Logo" />
+              <div>
+                <h4 style="font-size:0.98rem;">Official Studio Identity</h4>
+                <p style="color:var(--muted); font-size:0.84rem;">Khakhu Webtech Studio • Custom Web Engineering</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:1.8rem; margin-bottom:0.8rem;">Building Your Digital Storefront</h3>
+            <p style="color:var(--muted); margin-bottom:1rem;">Hi, I'm <strong>Todani Khakhu</strong>, CEO and Managing Director of <strong>Khakhu Webtech Studio</strong>. I build modern, affordable, and high-performing websites for entrepreneurs, startups, and growing businesses.</p>
+            <p style="color:var(--muted); margin-bottom:1rem;">Every website I create is carefully planned and coded using HTML, CSS, and JavaScript so it loads quickly, looks great on phones and computers, and turns visitors into customers.</p>
+            <div class="chips">
+              <span class="chip">HTML5 &amp; CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Responsive Design</span>
+              <span class="chip">E-Commerce</span>
+              <span class="chip">SEO Setup</span>
+            </div>
+            <button class="btn btn-primary" onclick="go('quotation')">Work With Me →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project & Service Portal Modal -->
+  <div class="modal-backdrop" id="projectModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <span class="tag" id="mTag">Case Study</span>
+          <h3 id="mTitle" style="font-size:1.5rem;">Project Details</h3>
+        </div>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <p id="mSummary" style="color:var(--muted);"></p>
+      <div class="portal-kpis" id="mKpis"></div>
+      <div class="portal-section">
+        <h4>Included Deliverables &amp; Architecture</h4>
+        <ul class="modal-list" id="mPoints"></ul>
+      </div>
+      <div class="portal-section">
+        <h4>Additional Notes</h4>
+        <p id="mNotes"></p>
+      </div>
+      <div class="btn-row">
+        <a id="mLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Live Website ↗</a>
+        <button id="mSimilar" type="button" class="btn btn-primary">Request Similar Build →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Khakhu Webtech Studio</strong> — Todani Khakhu (CEO &amp; Managing Director) • 0604498874 • khakhuwebtechstudio@gmail.com</p>
+  </footer>
+
+  <script>
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgayevye';
+
+    const PORTAL_DATA = {
+      service: {
+        business: {
+          tag: 'Service Portal • From R2,500',
+          title: 'Business Websites',
+          summary: 'Multi-page company websites built to earn trust and generate leads. Structured to present your value proposition, services, leadership, and contact channels clearly across mobile and desktop.',
+          packageValue: '2500',
+          prefill: 'Business Website — multi-page company website built to earn trust and generate leads.',
+          kpis: [
+            { val: 'From R2,500', lbl: 'Starting Price' },
+            { val: '3–6+ Pages', lbl: 'Site Structure' },
+            { val: '1–3 Weeks', lbl: 'Typical Turnaround' }
+          ],
+          points: [
+            'Custom Home, Services, About, Portfolio/Case Studies, and Contact pages with responsive grids.',
+            'Lead-capture quotation/enquiry forms plus click-to-call and pre-filled WhatsApp CTAs.',
+            'Clean semantic HTML, metadata, OpenGraph tags, and fast image/asset loading.',
+            'Trust-building blocks including FAQs, service comparisons, and client proof sections.'
+          ],
+          notes: 'Best suited for agencies, contractors, clinics, logistics firms, and B2B providers. Optional add-ons include logo design, booking forms, and SEO setup.'
+        },
+        ecommerce: {
+          tag: 'Service Portal • From R5,500',
+          title: 'E-Commerce Stores',
+          summary: 'Online shops with product catalogs, carts, and mobile checkout. Engineered so shoppers can browse SKUs, select variants, calculate totals, and complete orders without friction.',
+          packageValue: '5500',
+          prefill: 'E-Commerce Store — online shop with product catalogs, carts, and mobile checkout.',
+          kpis: [
+            { val: 'From R5,500', lbl: 'Starting Price' },
+            { val: 'Catalog + Cart', lbl: 'Commerce Flow' },
+            { val: '2–4 Weeks', lbl: 'Typical Turnaround' }
+          ],
+          points: [
+            'Categorized product catalogs with galleries, pricing, availability indicators, and variant options.',
+            'Interactive cart and checkout flow supporting mobile payments, EFT/proof workflows, or WhatsApp order summaries.',
+            'Order confirmation states, customer enquiry routing, and essential store policy pages.',
+            'Mobile-first navigation designed for thumb-friendly browsing and repeat buyers.'
+          ],
+          notes: 'Supports both retail and bulk/wholesale buyers, with clear delivery zones, stock notes, and order reference tracking.'
+        },
+        landing: {
+          tag: 'Service Portal • From R1,500',
+          title: 'Landing Pages',
+          summary: 'High-converting single pages for promotions, events, and launches. Built around one focused offer with persuasive section pacing and repeated calls to action.',
+          packageValue: '1500',
+          prefill: 'Landing Page — high-converting single page for promotions, events, and launches.',
+          kpis: [
+            { val: 'From R1,500', lbl: 'Starting Price' },
+            { val: '1 Page', lbl: 'Campaign Focus' },
+            { val: '3–7 Days', lbl: 'Typical Turnaround' }
+          ],
+          points: [
+            'Above-the-fold hero with clear headline, proof points, and primary/secondary action buttons.',
+            'Feature sections, pricing/ticket tiers, schedule highlights, and objection-handling FAQs.',
+            'Embedded registration, waitlist, or quote form with validation and instant feedback.',
+            'Ad-ready link structure and fast loading for paid social or search traffic.'
+          ],
+          notes: 'Ideal for product launches, workshops, seasonal promos, and event registrations where speed to market matters.'
+        },
+        redesign: {
+          tag: 'Service Portal • From R1,200',
+          title: 'Website Redesign',
+          summary: 'Upgrade old websites with modern layouts, speed, and bug fixes. Refreshes outdated visuals, fixes broken mobile responsiveness, and resolves form or layout bugs.',
+          packageValue: '1200',
+          prefill: 'Website Redesign — upgrade old websites with modern layouts, speed, and bug fixes.',
+          kpis: [
+            { val: 'From R1,200', lbl: 'Starting Price' },
+            { val: 'UI + Speed', lbl: 'Rebuild Scope' },
+            { val: '5–14 Days', lbl: 'Typical Turnaround' }
+          ],
+          points: [
+            'Audit of existing pages to identify layout shifts, broken links, slow assets, and dead forms.',
+            'Modern typography, card spacing, contrast improvements, and consistent brand styling.',
+            'Bug fixes across navigation drawers, modals, calculators, and mobile viewports.',
+            'SEO continuity planning so existing indexed pages and customer links stay protected.'
+          ],
+          notes: 'Can modernize existing static/web builds or reorganize content while preserving your domain and email setup.'
+        }
+      },
+      project: {
+        vmk: {
+          tag: 'Logistics & Freight',
+          title: 'VMK Group (vmktrans.com)',
+          summary: 'A logistics and freight solutions website built for operations across South Africa and BLNS countries.',
+          url: 'https://vmktrans.com/',
+          packageValue: '4000',
+          prefill: 'Similar to VMK Group (https://vmktrans.com/) — logistics services, fleet pages, tracking section, and quote workflow.',
+          kpis: [
+            { val: 'Multi-Page', lbl: 'Corporate Scope' },
+            { val: 'SA & BLNS', lbl: 'Corridor Focus' },
+            { val: 'Quote + Track', lbl: 'Client Workflows' }
+          ],
+          points: [
+            'Core services: Road freight, cross-border transport, smart warehousing, cargo handling, supply chain, express delivery, fleet management, and distribution.',
+            'Includes an interactive order/shipment reference tracking section and quote intake flow.',
+            'Direct business contact channels (076 063 5820 / meshackk@vmktransmitters.com) and leadership profile.'
+          ],
+          notes: 'Ideal blueprint for transport, clearing, warehousing, and regional B2B freight companies.'
+        },
+        mmema: {
+          tag: 'Agriculture & Poultry',
+          title: 'Mmema Chicken Farm (mmemachickenfarm.com)',
+          summary: 'A direct-to-buyer poultry farm site in KwaZulu-Natal focused on chickens, fresh farm eggs, and WhatsApp ordering.',
+          url: 'https://www.mmemachickenfarm.com/',
+          packageValue: '2500',
+          prefill: 'Similar to Mmema Chicken Farm (https://www.mmemachickenfarm.com/) — product showcase, bulk enquiry sections, and direct WhatsApp order flow.',
+          kpis: [
+            { val: 'Farm + Direct', lbl: 'Commerce Model' },
+            { val: 'WhatsApp CTA', lbl: 'Order Channel' },
+            { val: 'KZN Roots', lbl: 'Regional Brand' }
+          ],
+          points: [
+            'Showcases chickens and fresh farm eggs with bulk, quantity, and availability enquiry paths.',
+            'Uses pre-written WhatsApp enquiry flows and direct phone support (064 619 6932) to reduce friction.',
+            'Highlights local roots in KwaZulu-Natal and leadership under CEO & Managing Director Fikile Mmema.'
+          ],
+          notes: 'Great fit for farms, food producers, and wholesalers converting enquiries through WhatsApp.'
+        },
+        glow: {
+          tag: 'Service Booking',
+          title: 'Glow & Trim Studio',
+          summary: 'A conversion-focused service website designed for appointment-based businesses.',
+          url: 'https://khakhuwebtechstudio.github.io',
+          packageValue: '1500',
+          prefill: 'Similar to Glow & Trim Studio — service menu, pricing breakdown, and instant booking link.',
+          kpis: [
+            { val: 'Service Menu', lbl: 'Clear Pricing' },
+            { val: '1-Tap Book', lbl: 'Mobile CTA' },
+            { val: 'Fast Load', lbl: 'Local SEO Ready' }
+          ],
+          points: [
+            'Structured service tiers and transparent pricing for fast mobile browsing.',
+            'Direct call/WhatsApp booking calls-to-action above the fold.',
+            'Lightweight layout optimized for repeat local bookings.'
+          ],
+          notes: 'Can be extended with deposit links, staff profiles, or booking reminders.'
+        }
+      }
+    };
+
+    function go(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('#navList button').forEach(b => b.classList.toggle('active', b.dataset.p === id));
+      document.getElementById('navList').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPortal(kind, key) {
+      const p = PORTAL_DATA[kind]?.[key];
+      if (!p) return;
+      document.getElementById('mTag').textContent = p.tag;
+      document.getElementById('mTitle').textContent = p.title;
+      document.getElementById('mSummary').textContent = p.summary;
+      document.getElementById('mKpis').innerHTML = p.kpis
+        .map(k => `<div class="portal-kpi"><strong>${k.val}</strong><span>${k.lbl}</span></div>`)
+        .join('');
+      document.getElementById('mPoints').innerHTML = p.points.map(pt => `<li>${pt}</li>`).join('');
+      document.getElementById('mNotes').textContent = p.notes;
+
+      const link = document.getElementById('mLink');
+      if (kind === 'project' && key !== 'glow' && p.url) {
+        link.href = p.url;
+        link.style.display = 'inline-block';
+      } else {
+        link.style.display = 'none';
+      }
+
+      const simBtn = document.getElementById('mSimilar');
+      simBtn.textContent = kind === 'service' ? 'Request This Package →' : 'Request Similar Build →';
+      simBtn.onclick = () => {
+        closeModal();
+        requestSimilar(p.packageValue, p.prefill);
+      };
+      document.getElementById('projectModal').classList.add('open');
+    }
+
+    function openProjectDetails(key) {
+      openPortal('project', key);
+    }
+
+    function closeModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+
+    function requestSimilar(packageValueOrLabel, detailsText) {
+      const select = document.getElementById('qType');
+      const matchedByValue = Array.from(select.options).find(o => o.value === packageValueOrLabel);
+      const matchedByText = Array.from(select.options).find(o => o.text.includes(packageValueOrLabel));
+      if (matchedByValue) select.value = matchedByValue.value;
+      else if (matchedByText) select.value = matchedByText.value;
+
+      document.getElementById('qDetails').value = detailsText;
+      calc();
+      go('quotation');
+    }
+
+    // Animated Coding Background
+    const txt = `// Khakhu Webtech Studio
+const founder = "Todani Khakhu";
+const role = "CEO & Managing Director";
+const contact = "0604498874";
+
+function createWebsite(client) {
+  return {
+    design: "Modern 3D UI",
+    responsive: true,
+    pages: ["Home", "Services", "Portfolio", "Quote", "About"],
+    status: "Ready to Launch"
+  };
+}
+console.log(createWebsite("Your Brand"));`;
+    let i = 0;
+    const out = document.getElementById('codeOut');
+    function type() {
+      if (i <= txt.length) {
+        out.innerHTML = txt.slice(0, i++) + '<span class="cursor"></span>';
+        setTimeout(type, 35);
+      } else {
+        setTimeout(() => { i = 0; type(); }, 3000);
+      }
+    }
+    type();
+
+    // 3D Tilt on Cards
+    document.querySelectorAll('.tilt').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const rx = ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -7;
+        const ry = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 7;
+        el.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      el.addEventListener('mouseleave', () => el.style.transform = 'rotateX(0) rotateY(0)');
+    });
+
+    // Live Quotation Calculator + Formspree Hidden Fields
+    function calc() {
+      const typeSelect = document.getElementById('qType');
+      const timeSelect = document.getElementById('qTime');
+      const base = +typeSelect.value;
+      const time = +timeSelect.value;
+      let add = 0;
+      const selectedAddons = [];
+      document.querySelectorAll('.addon:checked').forEach(c => {
+        add += +c.value;
+        selectedAddons.push(c.dataset.label || c.value);
+      });
+      const total = base + add + time;
+      const formattedTotal = 'R' + total.toLocaleString();
+      const formattedBase = 'R' + base.toLocaleString();
+      const formattedAdd = 'R' + add.toLocaleString();
+      const formattedTime = 'R' + time.toLocaleString();
+
+      document.getElementById('sBase').textContent = formattedBase;
+      document.getElementById('sAdd').textContent = formattedAdd;
+      document.getElementById('sTime').textContent = formattedTime;
+      document.getElementById('qTotal').textContent = formattedTotal;
+
+      document.getElementById('fTotal').value = formattedTotal;
+      document.getElementById('fBase').value = `${typeSelect.options[typeSelect.selectedIndex].dataset.label} (${formattedBase})`;
+      document.getElementById('fAdd').value = formattedAdd;
+      document.getElementById('fTime').value = `${timeSelect.options[timeSelect.selectedIndex].dataset.label} (${formattedTime})`;
+      document.getElementById('fAddonNames').value = selectedAddons.length ? selectedAddons.join(', ') : 'None';
+      return total;
+    }
+
+    async function submitQuote(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('qSubmitBtn');
+      const okBox = document.getElementById('qMsg');
+      const errBox = document.getElementById('qErr');
+      okBox.style.display = 'none';
+      errBox.style.display = 'none';
+
+      const name = document.getElementById('qName').value.trim();
+      const total = calc();
+
+      btn.disabled = true;
+      btn.textContent = 'Sending Quotation...';
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (!res.ok) {
+          throw new Error('Submission failed');
+        }
+
+        okBox.style.display = 'block';
+        okBox.innerHTML = `<strong>Thank you, ${name}!</strong> Your quotation request (estimated <strong>R${total.toLocaleString()}</strong>) has been sent to <strong>khakhuwebtechstudio@gmail.com</strong> via Formspree.`;
+        form.reset();
+        calc();
+      } catch (err) {
+        errBox.style.display = 'block';
+        errBox.innerHTML = `Could not send automatically right now. Please try again or reach Todani Khakhu on <strong>0604498874</strong> / <strong>khakhuwebtechstudio@gmail.com</strong>.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Quotation Request';
+      }
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const text = encodeURIComponent(document.getElementById('cText').value.trim());
+      const box = document.getElementById('cMsg');
+      box.style.display = 'block';
+      box.innerHTML = `<strong>Thanks, ${name}!</strong> Your message is ready—<a href="mailto:khakhuwebtechstudio@gmail.com?subject=Inquiry%20from%20${encodeURIComponent(name)}%20(${encodeURIComponent(email)})&body=${text}" style="color:#ffffff;text-decoration:underline;">open in your email app</a> or WhatsApp <strong>0604498874</strong>.`;
+      e.target.reset();
+    }
+    calc();
+  </script>
+</body>
+</html>
