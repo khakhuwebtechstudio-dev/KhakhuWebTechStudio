@@ -157,6 +157,10 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
 
     /* HOME */
+    #home {
+      /* Free space to the right of the hero text, shared by the picture and the code window */
+      --stage: calc(100vw - max(0px, (100vw - 1180px) / 2) - 1.5rem - 650px - 2vw);
+    }
     #home.active { display: flex; align-items: center; position: relative; overflow-x: hidden; overflow-y: auto; }
     .coding-bg {
       position: absolute; inset: 0; overflow: hidden; z-index: 0;
@@ -166,15 +170,19 @@
       position: absolute; inset: 0; z-index: 2;
       background: radial-gradient(circle at center, rgba(5,5,5,0.45) 0%, rgba(5,5,5,0.95) 80%);
     }
+    .hero-pic {
+      position: absolute; top: 50%; right: 2%; z-index: 3;
+      width: min(720px, var(--stage)); height: auto;
+      transform: translateY(-50%);
+    }
     .editor-3d {
-      position: absolute; top: 50%; right: 2%; width: min(600px, 85vw);
+      position: absolute; top: calc(50% + var(--stage) * 0.13); right: 2%; width: min(600px, var(--stage));
       transform: translateY(-50%) rotateY(-16deg) rotateX(8deg);
-      background: rgba(14, 14, 14, 0.94);
+      background: rgba(14, 14, 14, 0.25);
       border: 1px solid var(--border);
       border-radius: 14px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.85);
       overflow: hidden;
-      z-index: 1;
+      z-index: 4;
       animation: floatEd 7s ease-in-out infinite;
     }
     @keyframes floatEd {
@@ -182,14 +190,15 @@
       50% { transform: translateY(-54%) rotateY(-10deg) rotateX(5deg); }
     }
     .editor-top {
-      padding: 0.6rem 1rem; background: #18181b; border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem; background: rgba(24, 24, 27, 0.55); border-bottom: 1px solid var(--border);
       display: flex; align-items: center; gap: 6px; font-family: monospace; font-size: 0.75rem; color: var(--muted);
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; }
     .r { background: #ef4444; } .y { background: #eab308; } .g { background: #10b981; }
     .editor-body {
       padding: 1.25rem; font-family: monospace; font-size: 0.85rem;
-      color: var(--secondary); min-height: 300px; white-space: pre-wrap; line-height: 1.65;
+      color: #6ee7b7; min-height: 300px; white-space: pre-wrap; line-height: 1.65;
+      text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 6px #000;
     }
     .cursor {
       display: inline-block; width: 8px; height: 15px; background: var(--accent);
@@ -436,13 +445,24 @@
 
     @media (max-width: 850px) {
       .about-grid, .quote-grid, .f-row, .portal-kpis { grid-template-columns: 1fr; }
-      .editor-3d { opacity: 0.35; right: -10%; }
       .menu-btn { display: block; }
       nav ul {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
         background: #050505; flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border);
       }
       nav ul.open { display: flex; }
+    }
+    @media (max-width: 1300px) {
+      .editor-top { padding: 0.35rem 0.8rem; font-size: 0.65rem; }
+      .editor-body { padding: 0.7rem 0.8rem; font-size: clamp(0.55rem, calc(var(--stage) * 0.024), 0.75rem); line-height: 1.5; min-height: 0; }
+    }
+    @media (max-width: 1000px) {
+      /* No room beside the text: the picture and code sit above it */
+      #home { --stage: min(88vw, 440px); --pic-h: calc(var(--stage) * 1.05); }
+      .hero { padding-top: calc(var(--pic-h) + 2.5rem); }
+      .hero-pic, .editor-3d { top: calc(var(--pic-h) / 2 + 1rem); right: calc((100vw - var(--stage)) / 2); }
+      .editor-3d { top: calc(var(--pic-h) * 0.63 + 1rem); }
+      .editor-body { line-height: 1.4; }
     }
   </style>
 </head>
@@ -477,6 +497,7 @@
     <!-- HOME PAGE -->
     <section id="home" class="page active">
       <div class="coding-bg">
+        <img src="hero-badger.webp" alt="" class="hero-pic" />
         <div class="editor-3d">
           <div class="editor-top">
             <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
