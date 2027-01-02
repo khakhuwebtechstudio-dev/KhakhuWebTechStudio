@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The Firebase web API key is a public project identifier that every visitor's
+  # browser receives. Listing it here stops secret scanning from failing the build.
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyB-LqHI6lT4kl8Owt7jTb9batYXMc8IE9w"
